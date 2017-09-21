@@ -264,7 +264,7 @@ added.  The former is the "effective" inherited ACE (used in the subdirectory's
 own permissions checks); the latter is the "heritable" inherited ACE (when the 
 subdirectory has directories created within it, they inherit it).  This approach 
 makes it easier to modify access rights to the subdirectory itself without 
-modifying its heritable ACEs.
+modifying its heritable ACEs. The Linux kernel server uses this approach.
 .PP
 .ns
 .SH A WARNING ABOUT DENY ACES 
