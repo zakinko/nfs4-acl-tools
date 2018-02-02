@@ -63,7 +63,6 @@ int nfs4_print_ace_verbose(struct nfs4_ace * ace, u32 is_dir)
 	char * who;
 	char * whotype_s;
 	char * type_s;
-	u32 type;
 	u32 flag;
 	u32 whotype;
 	u32 mask;
@@ -109,7 +108,7 @@ int nfs4_print_ace_verbose(struct nfs4_ace * ace, u32 is_dir)
 			type_s = "SYSTEM_ALARM";
 			break;
 		default:
-			printf("Bad Ace Type:%d\n", type);
+			printf("Bad Ace Type:%d\n", ace->type);
 			goto unexp_failed;
 	}
 	printf("  Type:\t\t%s\n", type_s);
