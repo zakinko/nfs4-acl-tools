@@ -188,7 +188,7 @@ extern char *			nfs4_acl_spec_from_file(FILE *f);
 
 /** Access Functions **/
 extern int			acl_nfs4_get_who(struct nfs4_ace*, int*, char**);
-extern inline int		acl_nfs4_get_whotype(char*);
+extern int			acl_nfs4_get_whotype(char*);
 
 extern struct nfs4_ace *	nfs4_get_first_ace(struct nfs4_acl *);
 extern struct nfs4_ace *	nfs4_get_next_ace(struct nfs4_ace **);
