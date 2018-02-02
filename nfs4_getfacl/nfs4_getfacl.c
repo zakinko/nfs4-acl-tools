@@ -48,15 +48,12 @@ int main(int argc, char **argv)
 {
 	struct nfs4_acl *acl;
 	int res = 1;
+	int counter = 1;
 	
 	execname = basename(argv[0]);
 
 	if (argc < 2) {
 		fprintf(stderr, "%s: you must specify a path.\n", execname);
-		usage(0);
-		goto out;
-	} else if (argc > 2) {
-		fprintf(stderr, "%s: currently, you may only specify a single path.\n", execname);
 		usage(0);
 		goto out;
 	} else if (!strcmp(argv[1], "-?") || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) {
@@ -68,11 +65,14 @@ int main(int argc, char **argv)
 		res = 0;
 		goto out;
 	}
-	acl = nfs4_acl_for_path(argv[1]);
-	if (acl != NULL) {
-		nfs4_print_acl(stdout, acl);
-		nfs4_free_acl(acl);
-		res = 0;
+	for (counter = 1; counter < argc; counter++) {
+		acl = nfs4_acl_for_path(argv[counter]);
+		if (acl != NULL) {
+			printf("\n# file: %s\n",argv[counter]);
+			nfs4_print_acl(stdout, acl);
+			nfs4_free_acl(acl);
+			res = 0;
+               }
 	}
 out:
 	return res;

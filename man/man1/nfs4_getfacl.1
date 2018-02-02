@@ -9,14 +9,12 @@
 nfs4_getfacl \- get NFSv4 file/directory access control lists
 .SH SYNOPSIS
 .B nfs4_getfacl [-H]
-.I file
+file ...
 .SH DESCRIPTION
 .B nfs4_getfacl 
-will display the NFSv4 Access Control List (ACL) for 
-.I file 
-(a file or directory), provided 
-.I file 
-is on a mounted NFSv4 filesystem which supports ACLs.
+will display the NFSv4 Access Control List (ACL) for the files given
+as arguments, provided they are on mounted NFSv4 filesystems which
+support ACLs.
 
 If the 
 .BR -H / --more-help
@@ -28,6 +26,7 @@ The output format for an NFSv4 file ACL, e.g., is:
 .RS
 .nf
 
+# file: /somedir
 A::OWNER@:rwatTnNcCy
 A::alice@nfsdomain.org:rxtncy
 A::bob@nfsdomain.org:rwadtTnNcCy
@@ -41,6 +40,8 @@ D::EVERYONE@:waxTC
 In the example output above, the user `alice@nfsdomain.org' has the equivalent
 of "read" and "execute" permissions, `bob@nfsdomain.org' has "read" and 
 "write", and both `GROUP@' and `EVERYONE@' have "read".
+
+The ACL listings of multiple files are separated by blank lines.
 
 Refer to the 
 .BR nfs4_acl (5)
