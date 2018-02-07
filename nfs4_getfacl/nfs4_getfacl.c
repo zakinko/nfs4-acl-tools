@@ -39,14 +39,21 @@
 #include <sys/types.h>
 #include <libgen.h>
 #include "libacl_nfs4.h"
+#include <ftw.h>
 
 static void usage(int);
 static void more_help();
 static char *execname;
+static void print_acl_from_path();
+
+static int recursive(const char *fpath, const struct stat *sb, int tflag, struct FTW *ftwbuf)
+{
+	print_acl_from_path(fpath);
+	return 0;
+}
 
 int main(int argc, char **argv)
 {
-	struct nfs4_acl *acl;
 	int res = 1;
 	int counter = 1;
 	
@@ -64,25 +71,41 @@ int main(int argc, char **argv)
 		more_help();
 		res = 0;
 		goto out;
+	} else if (!strcmp(argv[1], "-R") || !strcmp(argv[1], "--recursive")) {
+		if (argc < 3)
+			usage(1);
+		for(counter = 2; counter < argc; counter++) {
+			if (nftw(argv[counter], recursive, 20, 0) == -1) {
+				printf("Invalid filename: %s\n", argv[counter]);
+			}
+		}
+		res = 0;
+		goto out;
 	}
 	for (counter = 1; counter < argc; counter++) {
-		acl = nfs4_acl_for_path(argv[counter]);
-		if (acl != NULL) {
-			printf("\n# file: %s\n",argv[counter]);
-			nfs4_print_acl(stdout, acl);
-			nfs4_free_acl(acl);
-			res = 0;
-               }
+		print_acl_from_path(argv[counter]);
+		res = 0;
 	}
 out:
 	return res;
+}
+
+static void print_acl_from_path(const char *fpath)
+{
+	struct nfs4_acl *acl;
+	acl = nfs4_acl_for_path(fpath);
+	if (acl != NULL) {
+		printf("\n# file: %s\n", fpath);
+		nfs4_print_acl(stdout, acl);
+		nfs4_free_acl(acl);
+	}
 }
 
 static void usage(int label)
 {
 	if (label)
 		fprintf(stderr, "%s %s -- get NFSv4 file or directory access control lists.\n", execname, VERSION);
-	fprintf(stderr, "Usage: %s file\n  -H, --more-help\tdisplay ACL format information\n  -?, -h, --help\tdisplay this help text\n", execname);
+	fprintf(stderr, "Usage: %s file\n  -H, --more-help\tdisplay ACL format information\n  -?, -h, --help\tdisplay this help text\n  -R --recursive\trecurse into subdirectories\n", execname);
 }
 
 static void more_help()
