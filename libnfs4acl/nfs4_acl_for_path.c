@@ -94,7 +94,7 @@ static int nfs4_getxattr(const char *path, void *value, size_t size)
 	if (res < -10000) {
 		fprintf(stderr,"An internal NFS server error code (%d) was returned; this should never happen.\n",res);
 	} else if (res < 0) {
-		if (errno == ENOATTR)
+		if (errno == ENODATA)
 			fprintf(stderr,"Attribute not found on file: %s\n", path);
 		else if (errno == EREMOTEIO)
 		    fprintf(stderr,"An NFS server error occurred.\n");

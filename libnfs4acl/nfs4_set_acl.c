@@ -55,7 +55,7 @@ int nfs4_set_acl(struct nfs4_acl *acl, const char *path)
 	} else if (res < 0) {
 		if (errno == EOPNOTSUPP)
 			fprintf(stderr,"Operation to set ACL not supported.\n");
-		else if (errno == ENOATTR)
+		else if (errno == ENODATA)
 			fprintf(stderr,"ACL Attribute not found on file.\n");
 		else if (errno == EREMOTEIO)
 			fprintf(stderr,"An NFS server error occurred.\n");
