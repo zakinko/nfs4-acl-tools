@@ -34,7 +34,14 @@
 
 
 #include <sys/types.h>
-#include <attr/xattr.h>
+#include <config.h>
+#ifdef HAVE_ATTR_XATTR_H
+# include <attr/xattr.h>
+#else
+# ifdef HAVE_SYS_XATTR_H
+#  include <sys/xattr.h>
+# endif
+#endif
 #include <sys/stat.h>
 #include <stdio.h>
 #include "libacl_nfs4.h"

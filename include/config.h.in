@@ -13,3 +13,6 @@
 
 /* Define if you have attribute((visibility(hidden))) in gcc. */
 #undef HAVE_VISIBILITY_ATTRIBUTE
+
+#undef HAVE_ATTR_XATTR_H
+#undef HAVE_SYS_XATTR_H

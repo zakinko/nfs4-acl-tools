@@ -14,6 +14,7 @@ AC_PROG_CC
 
 AC_HEADER_STDC
 AC_CHECK_HEADERS([netinet/in.h stdlib.h string.h unistd.h])
+AC_CHECK_HEADERS([attr/xattr.h sys/xattr.h])
 
 AC_C_CONST
 AC_TYPE_UID_T
@@ -29,7 +30,6 @@ AC_CHECK_LIB([attr], [getxattr])
 
 AC_PACKAGE_GLOBALS([nfs4acl])
 AC_PACKAGE_UTILITIES([nfs4acl])
-AC_PACKAGE_NEED_ATTR_XATTR_H
 AC_PACKAGE_NEED_GETXATTR_LIBATTR
 AC_MANUAL_FORMAT
 
