@@ -1,0 +1,16 @@
+#!/bin/bash -x
+
+#Assumes HEAD is the version we want.
+
+source VERSION
+
+name=nfs4-acl-tools-$PKG_MAJOR.$PKG_MINOR.$PKG_REVISION
+# git tag "$name"
+git archive --format=tar --prefix="$name/" HEAD | (cd /tmp; tar xf - )
+cd /tmp/$name
+rm .gitignore
+aclocal
+autoconf
+rm -rf autom4te.cache config.log
+cd ..
+tar czf "$name.tar.gz" "$name"
