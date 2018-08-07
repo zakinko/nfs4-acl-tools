@@ -9,6 +9,7 @@ name=nfs4-acl-tools-$PKG_MAJOR.$PKG_MINOR.$PKG_REVISION
 git archive --format=tar --prefix="$name/" HEAD | (cd /tmp; tar xf - )
 cd /tmp/$name
 rm .gitignore
+autoreconf
 aclocal
 autoconf
 rm -rf autom4te.cache config.log

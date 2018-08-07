@@ -1,6 +1,7 @@
 Installation:
 	1) to build and install the commandline tools (nfs4_getfacl, 
 	   nfs4_setfacl):
+		   $ autoreconf
 		   $ make
 		   $ make install
 
