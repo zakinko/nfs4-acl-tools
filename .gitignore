@@ -11,6 +11,7 @@ configure
 GUI/nfs4-acl-editor/Makefile
 include/builddefs
 include/config.h
+include/config.h.in
 include/config.h.in~
 libnfs4acl/.libs/
 nfs4_getfacl/nfs4_getfacl
