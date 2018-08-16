@@ -3,7 +3,6 @@
 . clear ACL, then recreate from parent directory's mode bits.  no name mapping, just UGO.
 . maybe --reset = strip ACL, then reinherit
 . maybe --ignore-inherited or something
-. maybe make 'install' install the GUI tool, too.
 . add verbose option to nfs4_getfacl and clean up nfs4_print_ace_verbose() -- e.g., we could
 	have it print a limited form of effective perms, like "user so-and-so has the equivalent
 	of generic POSIX "read" and "write" permissions."
@@ -42,16 +41,3 @@
 		may wany to auto-refresh the ACL after you set it to verify that the server
 		implementation is generating the ACL to your needs."
 	- if (setting DENY ACE)  <grouse about it>.
-
-
-how maybe to get to drag & drop and not use the broken Qt garbage:
-------------------------------------------------------------
-(NEW) nah, just move to Qt 4.2.0+ and rely on the saner QTableWidget implementation there.
-
-. a QWidget "table", grid layout, manually set proportions and column 1
-	as the grower.
--or-
-. QVBox with some custom line class, a QHBox with variously-sized QLabels for each ACL
-	. in a scrollview
-. override handlers and paint QLabel under mousedrag, scootch labels underneath, paint
-	flat gray box under the potential droptarget row.

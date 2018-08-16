@@ -1,8 +1,5 @@
-This package contains commandline and GUI ACL utilities for the Linux
-NFSv4 client.
-
-The GUI is intended as a proof of concept at this point, and hasn't been
-maintained recently.
+This package contains commandline ACL utilities for the Linux NFSv4
+client.
 
 Copyright UM Regents 2006; see COPYING for license.
 See INSTALL for instructions.

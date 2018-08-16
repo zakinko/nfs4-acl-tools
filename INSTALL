@@ -6,19 +6,7 @@ Installation:
 		   $ make install
 
 
-	2) to build and install the GUI editor (nfs4-acl-editor), first do the 
-	   above steps.  then:
-		   $ cd GUI/nfs4-acl-editor
-		   $ qmake
-		   $ make
-		   $ cp nfs4-acl-editor <whatever-bin-path>
-	
-	   the `qmake` step should generate a Qt-friendly Makefile.  Note that
-	   the GUI editor depends upon Qt 4.1.4 or later, and needs to link 
-	   against the file nfs4-acl-tools/libnfs4acl/libnfs4acl.a.
-	
-
-	3) in case of trouble, please see "Random Notes" below or contact
+	2) in case of trouble, please see "Random Notes" below or contact
 	   linux-nfs@vger.kernel.org.
 
 
