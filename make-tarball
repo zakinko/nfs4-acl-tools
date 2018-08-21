@@ -5,7 +5,8 @@
 source VERSION
 
 name=nfs4-acl-tools-$PKG_MAJOR.$PKG_MINOR.$PKG_REVISION
-# git tag "$name"
+git tag "$name"
+git push --tags master origin
 git archive --format=tar --prefix="$name/" HEAD | (cd /tmp; tar xf - )
 cd /tmp/$name
 rm .gitignore
@@ -14,4 +15,6 @@ aclocal
 autoconf
 rm -rf autom4te.cache config.log
 cd ..
-tar czf "$name.tar.gz" "$name"
+tarball="$name.tar.gz"
+tar czf "$tarball" "$name"
+scp $tarball linux-nfs.org:public_html/nfs4-acl-tools/
