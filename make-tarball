@@ -6,7 +6,7 @@ source VERSION
 
 name=nfs4-acl-tools-$PKG_MAJOR.$PKG_MINOR.$PKG_REVISION
 git tag "$name"
-git push --tags master origin
+git push --tags origin master
 git archive --format=tar --prefix="$name/" HEAD | (cd /tmp; tar xf - )
 cd /tmp/$name
 rm .gitignore
