@@ -120,7 +120,7 @@ static void print_acl_from_path(const char *fpath)
 	acl = nfs4_acl_for_path(fpath);
 	if (acl != NULL) {
 		if (ignore_comment == 0)
-			printf("\n# file: %s\n", fpath);
+			printf("# file: %s\n", fpath);
 		nfs4_print_acl(stdout, acl);
 		printf("\n");
 		nfs4_free_acl(acl);
