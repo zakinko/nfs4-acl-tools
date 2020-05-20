@@ -173,9 +173,18 @@ is either a named user (e.g., `myuser@nfsdomain.org') or group
 .I flag 
 is also set), or one of three special 
 .IR principals :
-`OWNER@', `GROUP@', and `EVERYONE@', which are, respectively, analogous 
-to the POSIX user/group/other distinctions used in, e.g., 
-.BR chmod (1).
+`OWNER@', `GROUP@', and `EVERYONE@':
+.TP
+.B OWNER@
+matches the file's owner
+.TP
+.B GROUP@
+matches the file's group
+.TP
+.B EVERYONE@
+always matches.  (Note this is different from the "other" used
+in mode bits or POSIX ACLs, which does not match the file's owner or
+group.)
 .SS ACE PERMISSIONS:
 There are a variety of different ACE
 .I permissions 
