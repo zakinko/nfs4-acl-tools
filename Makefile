@@ -60,6 +60,7 @@ clean:	# if configure hasn't run, nothing to clean
 endif
 
 $(CONFIGURE): aclocal.m4
+	autoreconf --install
 	autoconf
 	./configure \
 		--prefix=/ \
@@ -96,3 +97,5 @@ install-lib: default
 realclean distclean: clean
 	rm -f $(LDIRT) $(CONFIGURE)
 	rm -rf autom4te.cache Logs
+	rm -rf config.guess config.sub configure~
+
