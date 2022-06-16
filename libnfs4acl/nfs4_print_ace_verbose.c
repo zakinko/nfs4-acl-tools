@@ -64,7 +64,7 @@ int nfs4_print_ace_verbose(struct nfs4_ace * ace, u32 is_dir)
 	char * whotype_s;
 	char * type_s;
 	u32 flag;
-	u32 whotype;
+	int whotype;
 	u32 mask;
 
 
