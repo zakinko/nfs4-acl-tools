@@ -39,6 +39,13 @@ static struct nfs4_acl *nfs4_getacl_byname(const char *path,
 		return NULL;
 	}
 
+	ret = stat(path, &st);
+	if (ret == -1)
+		goto err;
+
+	if (S_ISDIR(st.st_mode))
+		iflags = NFS4_ACL_ISDIR;
+
 	/* find necessary buffer size */
 	ret = getxattr(path, xattr_name, NULL, 0);
 	if (ret == -1)
@@ -52,13 +59,6 @@ static struct nfs4_acl *nfs4_getacl_byname(const char *path,
 	ret = getxattr(path, xattr_name, buf, ret);
 	if (ret == -1)
 		goto err_free;
-
-	ret = stat(path, &st);
-	if (ret == -1)
-		goto err_free;
-
-	if (S_ISDIR(st.st_mode))
-		iflags = NFS4_ACL_ISDIR;
 
 	acl = acl_nfs41_xattr_load(buf, ret, iflags, type);
 
