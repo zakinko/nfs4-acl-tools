@@ -30,7 +30,7 @@ static int nfs4_setacl_byname(const char *path, const char *xattr_name,
 
 	ret = acl_nfs41_xattr_pack(acl, &xdrbuf, type);
 	if (ret != -1)
-		ret = setxattr(path, xattr_name, xdrbuf, ret, XATTR_REPLACE);
+		ret = lsetxattr(path, xattr_name, xdrbuf, ret, XATTR_REPLACE);
 	free(xdrbuf);
 	return ret;
 }
