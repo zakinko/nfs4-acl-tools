@@ -72,7 +72,7 @@ int acl_nfs4_set_who(struct nfs4_ace* ace, int type, char* who)
 	}
 
 	wholen = strlen(iwho);
-	if (wholen < 1)
+	if (wholen < 1 || wholen >= NFS4_MAX_PRINCIPALSIZE)
 		goto inval_failed;
 
 	memset(ace->who, '\0', NFS4_MAX_PRINCIPALSIZE);

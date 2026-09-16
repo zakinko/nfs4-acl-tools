@@ -141,7 +141,7 @@ struct nfs4_acl *acl_nfs41_xattr_load(char *xattr_v, int xattr_size, u32 is_dir,
 		bufs -= d_ptr;
 
 		/* Get the who string */
-		if (bufs <= 0) {
+		if (bufs <= 0 || wholen > (u32)bufs || wholen >= NFS4_MAX_PRINCIPALSIZE) {
 			errno = EINVAL;
 			goto err1;
 		}
