@@ -44,6 +44,7 @@
 
 #define OPT_DACL	0x98
 #define OPT_SACL	0x99
+#define OPT_XDACL	0x9a
 
 static void usage(int);
 static void more_help();
@@ -69,6 +70,12 @@ static int print_sacl(const char *fpath, const struct stat *sb, int tflag, struc
 	return 0;
 }
 
+static int print_xdacl(const char *fpath, const struct stat *sb, int tflag, struct FTW *ftwbuf)
+{
+	print_acl_from_path(fpath, ACL_TYPE_XDACL);
+	return 0;
+}
+
 static struct option long_options[] = {
         {"more-help",    0, 0, 'H' },
         {"help",         0, 0, 'h' },
@@ -76,6 +83,7 @@ static struct option long_options[] = {
         {"omit-header",  0, 0, 'c'},
         {"dacl",         0, 0, OPT_DACL},
         {"sacl",         0, 0, OPT_SACL},
+        {"xdacl",        0, 0, OPT_XDACL},
         { NULL,          0, 0, 0,  },
 };
 
@@ -115,6 +123,10 @@ int main(int argc, char **argv)
 			case OPT_SACL:
 				type = ACL_TYPE_SACL;
 				recursive = print_sacl;
+				break;
+			case OPT_XDACL:
+				type = ACL_TYPE_XDACL;
+				recursive = print_xdacl;
 				break;
 			case 'h':
 				usage(1);
@@ -160,6 +172,9 @@ static void print_acl_from_path(const char *fpath, enum acl_type type)
 	case ACL_TYPE_SACL:
 		acl = nfs4_getsacl(fpath);
 		break;
+	case ACL_TYPE_XDACL:
+		acl = nfs4_getxdacl(fpath);
+		break;
 	}
 
 	if (acl != NULL) {
@@ -203,7 +218,8 @@ static void usage(int label)
 	"   -R, --recursive	 recurse into subdirectories\n"
 	"   -c, --omit-header	 Do not display the comment header (Do not print filename)\n"
 	"       --dacl           display the NFSv4.1 dacl\n"
-	"       --sacl           display the NFSv4.1 sacl\n";
+	"       --sacl           display the NFSv4.1 sacl\n"
+	"       --xdacl          display the xdacl\n";
 
 	fprintf(stderr, gfusage, execname);
 }

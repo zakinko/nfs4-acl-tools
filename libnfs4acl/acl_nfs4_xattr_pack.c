@@ -59,7 +59,8 @@ int acl_nfs41_xattr_pack(struct nfs4_acl * acl, char** bufp,
 	if (buflen < 0)
 		goto failed;
 
-	if (acl_type == ACL_TYPE_DACL || acl_type == ACL_TYPE_SACL)
+	if (acl_type == ACL_TYPE_DACL || acl_type == ACL_TYPE_SACL ||
+	    acl_type == ACL_TYPE_XDACL)
 		buflen += sizeof(u32);
 
 	*bufp = (char*) malloc(buflen);
@@ -71,7 +72,8 @@ int acl_nfs41_xattr_pack(struct nfs4_acl * acl, char** bufp,
 
 	p = *bufp;
 
-	if (acl_type == ACL_TYPE_DACL || acl_type == ACL_TYPE_SACL) {
+	if (acl_type == ACL_TYPE_DACL || acl_type == ACL_TYPE_SACL ||
+	    acl_type == ACL_TYPE_XDACL) {
 		*((u32*)p) = htonl(acl->aclflag);
 		rbuflen += sizeof(u32);
 		p += sizeof(u32);

@@ -126,6 +126,7 @@
 #define ACL_NFS4_XATTR "system.nfs4_acl"
 #define DACL_NFS4_XATTR "system.nfs4_dacl"
 #define SACL_NFS4_XATTR "system.nfs4_sacl"
+#define XDACL_NFS4_XATTR "system.nfs4_xdacl"
 
 /* Macro for finding empty tailqs */
 #define TAILQ_IS_EMPTY(head) (head.tqh_first == NULL)
@@ -145,7 +146,8 @@ typedef u_int32_t u32;
 enum acl_type {
 	ACL_TYPE_ACL,
 	ACL_TYPE_DACL,
-	ACL_TYPE_SACL
+	ACL_TYPE_SACL,
+	ACL_TYPE_XDACL
 };
 
 enum {	ACL_NFS4_NOT_USED = 0,
@@ -164,9 +166,11 @@ TAILQ_HEAD(ace_container_list_head, ace_container);
 extern struct nfs4_acl *	nfs4_getacl(const char *path);
 extern struct nfs4_acl *	nfs4_getdacl(const char *path);
 extern struct nfs4_acl *	nfs4_getsacl(const char *path);
+extern struct nfs4_acl *	nfs4_getxdacl(const char *path);
 extern int			nfs4_setacl(const char *path, struct nfs4_acl *acl);
 extern int			nfs4_setdacl(const char *path, struct nfs4_acl *acl);
 extern int			nfs4_setsacl(const char *path, struct nfs4_acl *acl);
+extern int			nfs4_setxdacl(const char *path, struct nfs4_acl *acl);
 
 /** Manipulation functions **/
 extern int			acl_nfs4_set_who(struct nfs4_ace*, int, char*);

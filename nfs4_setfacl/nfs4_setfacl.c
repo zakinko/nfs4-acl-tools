@@ -81,6 +81,7 @@
 
 #define OPT_DACL	0x98
 #define OPT_SACL	0x99
+#define OPT_XDACL	0x9a
 
 static int apply_action(const char *, const struct stat *, int, struct FTW *);
 static int do_apply_action(const char *, const struct stat *);
@@ -115,6 +116,7 @@ static struct option long_options[] = {
 	{ "logical",		0, 0, 'L' },
 	{ "dacl",		0, 0, OPT_DACL },
 	{ "sacl",		0, 0, OPT_SACL },
+	{ "xdacl",		0, 0, OPT_XDACL },
 	{ NULL,			0, 0, 0,  },
 };
 
@@ -286,6 +288,9 @@ int main(int argc, char **argv)
 			case OPT_SACL:
 				acl_type = ACL_TYPE_SACL;
 				break;
+			case OPT_XDACL:
+				acl_type = ACL_TYPE_XDACL;
+				break;
 
 			case 'h':
 			case '?':
@@ -389,6 +394,8 @@ static struct nfs4_acl *nfs4_retrieve_acl(const char *path,
 		return nfs4_getdacl(path);
 	case ACL_TYPE_SACL:
 		return nfs4_getsacl(path);
+	case ACL_TYPE_XDACL:
+		return nfs4_getxdacl(path);
 	default:
 		return nfs4_getacl(path);
 	}
@@ -402,6 +409,8 @@ static int nfs4_apply_acl(const char *path, struct nfs4_acl *acl,
 		return nfs4_setdacl(path, acl);
 	case ACL_TYPE_SACL:
 		return nfs4_setsacl(path, acl);
+	case ACL_TYPE_XDACL:
+		return nfs4_setxdacl(path, acl);
 	default:
 		return nfs4_setacl(path, acl);
 	}

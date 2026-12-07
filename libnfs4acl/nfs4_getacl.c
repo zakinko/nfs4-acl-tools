@@ -82,3 +82,7 @@ struct nfs4_acl *nfs4_getsacl(const char *path)
 {
 	return nfs4_getacl_byname(path, SACL_NFS4_XATTR, ACL_TYPE_SACL);
 }
+struct nfs4_acl *nfs4_getxdacl(const char *path)
+{
+	return nfs4_getacl_byname(path, XDACL_NFS4_XATTR, ACL_TYPE_XDACL);
+}

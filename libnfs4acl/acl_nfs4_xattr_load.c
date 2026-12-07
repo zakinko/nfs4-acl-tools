@@ -62,7 +62,8 @@ struct nfs4_acl *acl_nfs41_xattr_load(char *xattr_v, int xattr_size, u32 is_dir,
 		return NULL;
 	}
 
-	if (acl_type == ACL_TYPE_DACL || acl_type == ACL_TYPE_SACL) {
+	if (acl_type == ACL_TYPE_DACL || acl_type == ACL_TYPE_SACL ||
+	    acl_type == ACL_TYPE_XDACL) {
 		acl->aclflag = (u32)ntohl(*((u32*)(bufp)));
 		bufp += sizeof(u32);
 		bufs -= sizeof(u32);

@@ -47,3 +47,7 @@ int nfs4_setsacl(const char *path, struct nfs4_acl *acl)
 {
 	return nfs4_setacl_byname(path, SACL_NFS4_XATTR, acl, ACL_TYPE_SACL);
 }
+int nfs4_setxdacl(const char *path, struct nfs4_acl *acl)
+{
+	return nfs4_setacl_byname(path, XDACL_NFS4_XATTR, acl, ACL_TYPE_XDACL);
+}
