@@ -107,6 +107,12 @@ the server supports NFSv4 minor version 1 or newer.
 acts on the sacl only. This functionality is only available if
 the server supports NFSv4 minor version 1 or newer.
 .TP
+.BR "--xdacl"
+acts on the xdacl only. The xdacl has the format of the dacl, and can
+also carry ACEs for special principals that the dacl cannot, such as
+`OWNER_RIGHTS@'. This functionality is only available if
+the client and the server support the xdacl attribute.
+.TP
 .BR --test	 
 display results of 
 .BR COMMAND ,

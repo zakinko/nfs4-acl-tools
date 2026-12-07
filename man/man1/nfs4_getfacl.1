@@ -48,6 +48,15 @@ flag is specified,
 will retrieve the sacl. This functionality is only available if
 the server supports NFSv4 minor version 1 or newer.
 
+If the
+.BR --xdacl
+flag is specified,
+.B nfs4_getfacl
+will retrieve the xdacl. The xdacl has the format of the dacl, and can
+also carry ACEs for special principals that the dacl cannot, such as
+`OWNER_RIGHTS@'. This functionality is only available if
+the client and the server support the xdacl attribute.
+
 The output format for an NFSv4 file ACL, e.g., is:
 .RS
 .nf
