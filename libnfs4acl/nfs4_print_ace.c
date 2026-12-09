@@ -36,7 +36,7 @@
 int nfs4_print_ace(FILE *fp, struct nfs4_ace *ace, u32 isdir)
 {
 	int result;
-	char *who, buf[16];
+	char *who, buf[24];
 
 	if (!nfs4_get_ace_type(ace, buf, 0)) {
 		printf("Bad Ace Type:%d\n", ace->type);

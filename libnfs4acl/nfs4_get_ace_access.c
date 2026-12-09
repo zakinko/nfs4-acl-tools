@@ -33,7 +33,7 @@
 
 #include "libacl_nfs4.h"
 
-/* "buf" must be at least 16 bytes */
+/* "buf" must be at least 24 bytes */
 char* nfs4_get_ace_access(struct nfs4_ace *ace, char *buf, int isdir)
 {
 	int mask = ace->access_mask;
@@ -77,6 +77,12 @@ char* nfs4_get_ace_access(struct nfs4_ace *ace, char *buf, int isdir)
 		*buf++ = PERM_WRITE_OWNER;
 	if (mask & NFS4_ACE_SYNCHRONIZE)
 		*buf++ = PERM_SYNCHRONIZE;
+	if (mask & NFS4_ACE_READ_EXT_ATTRS)
+		*buf++ = PERM_READ_EXT_ATTR;
+	if (mask & NFS4_ACE_WRITE_EXT_ATTRS)
+		*buf++ = PERM_WRITE_EXT_ATTR;
+	if (mask & NFS4_ACE_SACL_ACCESS)
+		*buf++ = PERM_SACL_ACCESS;
 	*buf = '\0';
 
 	return bp;

@@ -75,6 +75,9 @@
 #define PERM_WRITE_ACL			'C'
 #define PERM_WRITE_OWNER		'o'
 #define PERM_SYNCHRONIZE		'y'
+#define PERM_READ_EXT_ATTR		'e'
+#define PERM_WRITE_EXT_ATTR		'E'
+#define PERM_SACL_ACCESS		's'
 
 #define PERM_GENERIC_READ		'R'
 #define PERM_GENERIC_WRITE		'W'
@@ -127,6 +130,7 @@
 #define DACL_NFS4_XATTR "system.nfs4_dacl"
 #define SACL_NFS4_XATTR "system.nfs4_sacl"
 #define XDACL_NFS4_XATTR "system.nfs4_xdacl"
+#define ACL_CHOICE_NFS4_XATTR "system.nfs4_acl_choice"
 
 /* Macro for finding empty tailqs */
 #define TAILQ_IS_EMPTY(head) (head.tqh_first == NULL)

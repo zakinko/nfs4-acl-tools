@@ -20,6 +20,9 @@
  *  C - NFS4_ACE_WRITE_ACL
  *  o - NFS4_ACE_WRITE_OWNER
  *  y - NFS4_ACE_SYNCHRONIZE
+ *  e - NFS4_ACE_READ_EXT_ATTRS
+ *  E - NFS4_ACE_WRITE_EXT_ATTRS
+ *  s - NFS4_ACE_SACL_ACCESS
  *
  *
  *  Copyright (c) 2005, 2006 The Regents of the University of Michigan.
@@ -283,6 +286,15 @@ struct nfs4_ace * nfs4_ace_from_string(char *ace_buf, int is_dir)
 				break;
 			case PERM_SYNCHRONIZE:
 				mask |= NFS4_ACE_SYNCHRONIZE;
+				break;
+			case PERM_READ_EXT_ATTR:
+				mask |= NFS4_ACE_READ_EXT_ATTRS;
+				break;
+			case PERM_WRITE_EXT_ATTR:
+				mask |= NFS4_ACE_WRITE_EXT_ATTRS;
+				break;
+			case PERM_SACL_ACCESS:
+				mask |= NFS4_ACE_SACL_ACCESS;
 				break;
 
 			/* expand the perms that aim to simulate POSIX mode bits */

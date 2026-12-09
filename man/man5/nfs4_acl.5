@@ -250,6 +250,22 @@ write-owner - change ownership of the file/directory.
 .TP 
 .B y
 synchronize - allow clients to use synchronous I/O with the server.
+.TP
+.B e
+read-extended-attributes - read the extended attributes (xattrs) of the
+file/directory.
+.TP
+.B E
+write-extended-attributes - write the extended attributes of the
+file/directory.
+.TP
+.B s
+sacl-access - in AUDIT and ALARM ACEs only: reading or changing the sacl.
+.PP
+The last three are from draft-ietf-nfsv4-acls-update, as are the
+principals `OWNER_RIGHTS@', `CREATOR_OWNER@' and `CREATOR_GROUP@', which
+a server that has them takes in the xdacl only; see
+.BR nfs4_setfacl (1).
 
 .SH INHERITANCE FLAGS COMMENTARY
 Inheritance 

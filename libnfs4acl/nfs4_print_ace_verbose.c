@@ -173,6 +173,12 @@ int nfs4_print_ace_verbose(struct nfs4_ace * ace, u32 is_dir)
 		printf("o");
 	if (mask & NFS4_ACE_SYNCHRONIZE)
 		printf("y");
+	if (mask & NFS4_ACE_READ_EXT_ATTRS)
+		printf("e");
+	if (mask & NFS4_ACE_WRITE_EXT_ATTRS)
+		printf("E");
+	if (mask & NFS4_ACE_SACL_ACCESS)
+		printf("s");
 	printf("\n");
 
 	return 0;
