@@ -57,6 +57,16 @@ also carry ACEs for special principals that the dacl cannot, such as
 `OWNER_RIGHTS@'. This functionality is only available if
 the client and the server support the xdacl attribute.
 
+If the
+.BR --choice
+flag is specified,
+.B nfs4_getfacl
+shows the ACL_Choice attribute of draft-ietf-nfsv4-acls-update instead of
+an ACL: which choices the server has made for the file system, the ACE mask
+bits it supports, the ACE types, and how many ACEs an ACL can have.  The
+attribute is read-only and has a provisional number; this is only available
+if the client and the server support it.
+
 The output format for an NFSv4 file ACL, e.g., is:
 .RS
 .nf
